@@ -302214,5 +302214,265 @@
         "-10"
       ]
     }
+  },
+  "312789": {
+    "id": 312789,
+    "aegisName": "Affection_Jewel_1",
+    "name": "Affection Jewel 1Lv",
+    "unidName": "Affection Jewel 1Lv",
+    "resName": "퍼플크리스탈조각",
+    "description": "MSP + 5%, reduces variable casting time by 3%.",
+    "slots": 0,
+    "itemTypeId": 11,
+    "itemSubTypeId": 0,
+    "itemLevel": null,
+    "attack": null,
+    "defense": null,
+    "weight": null,
+    "requiredLevel": null,
+    "location": null,
+    "compositionPos": 65535,
+    "script": {
+      "spPercent": [
+        "5"
+      ],
+      "vct": [
+        "3"
+      ]
+    }
+  },
+  "312790": {
+    "id": 312790,
+    "aegisName": "Affection_Jewel_2",
+    "name": "Affection Jewel 2Lv",
+    "unidName": "Affection Jewel 2Lv",
+    "resName": "퍼플크리스탈조각",
+    "description": "MSP + 10%, reduces variable casting time by 6%.",
+    "slots": 0,
+    "itemTypeId": 11,
+    "itemSubTypeId": 0,
+    "itemLevel": null,
+    "attack": null,
+    "defense": null,
+    "weight": null,
+    "requiredLevel": null,
+    "location": null,
+    "compositionPos": 65535,
+    "script": {
+      "spPercent": [
+        "10"
+      ],
+      "vct": [
+        "6"
+      ]
+    }
+  },
+  "312791": {
+    "id": 312791,
+    "aegisName": "Affection_Jewel_3",
+    "name": "Affection Jewel 3Lv",
+    "unidName": "Affection Jewel 3Lv",
+    "resName": "퍼플크리스탈조각",
+    "description": "MSP + 15%, reduces variable casting time by 9%.",
+    "slots": 0,
+    "itemTypeId": 11,
+    "itemSubTypeId": 0,
+    "itemLevel": null,
+    "attack": null,
+    "defense": null,
+    "weight": null,
+    "requiredLevel": null,
+    "location": null,
+    "compositionPos": 65535,
+    "script": {
+      "spPercent": [
+        "15"
+      ],
+      "vct": [
+        "9"
+      ]
+    }
+  },
+  "312792": {
+    "id": 312792,
+    "aegisName": "Affection_Jewel_4",
+    "name": "Affection Jewel 4Lv",
+    "unidName": "Affection Jewel 4Lv",
+    "resName": "퍼플크리스탈조각",
+    "description": "MSP + 20%, reduces variable casting time by 12%.",
+    "slots": 0,
+    "itemTypeId": 11,
+    "itemSubTypeId": 0,
+    "itemLevel": null,
+    "attack": null,
+    "defense": null,
+    "weight": null,
+    "requiredLevel": null,
+    "location": null,
+    "compositionPos": 65535,
+    "script": {
+      "spPercent": [
+        "20"
+      ],
+      "vct": [
+        "12"
+      ]
+    }
+  },
+  "312793": {
+    "id": 312793,
+    "aegisName": "Affection_Jewel_5",
+    "name": "Affection Jewel 5Lv",
+    "unidName": "Affection Jewel 5Lv",
+    "resName": "퍼플크리스탈조각",
+    "description": "MSP + 25%, reduces variable casting time by 15%.",
+    "slots": 0,
+    "itemTypeId": 11,
+    "itemSubTypeId": 0,
+    "itemLevel": null,
+    "attack": null,
+    "defense": null,
+    "weight": null,
+    "requiredLevel": null,
+    "location": null,
+    "compositionPos": 65535,
+    "script": {
+      "spPercent": [
+        "25"
+      ],
+      "vct": [
+        "15"
+      ]
+    }
+  },
+  "312794": {
+    "id": 312794,
+    "aegisName": "Affection_Jewel_6",
+    "name": "Affection Jewel 6Lv",
+    "unidName": "Affection Jewel 6Lv",
+    "resName": "퍼플크리스탈조각",
+    "description": "MSP + 30%, reduces variable casting time by 18%.",
+    "slots": 0,
+    "itemTypeId": 11,
+    "itemSubTypeId": 0,
+    "itemLevel": null,
+    "attack": null,
+    "defense": null,
+    "weight": null,
+    "requiredLevel": null,
+    "location": null,
+    "compositionPos": 65535,
+    "script": {
+      "spPercent": [
+        "30"
+      ],
+      "vct": [
+        "18"
+      ]
+    }
+  },
+  "312795": {
+    "id": 312795,
+    "aegisName": "Affection_Jewel_7",
+    "name": "Affection Jewel 7Lv",
+    "unidName": "Affection Jewel 7Lv",
+    "resName": "퍼플크리스탈조각",
+    "description": "MSP + 35%, reduces variable casting time by 21%.",
+    "slots": 0,
+    "itemTypeId": 11,
+    "itemSubTypeId": 0,
+    "itemLevel": null,
+    "attack": null,
+    "defense": null,
+    "weight": null,
+    "requiredLevel": null,
+    "location": null,
+    "compositionPos": 65535,
+    "script": {
+      "spPercent": [
+        "35"
+      ],
+      "vct": [
+        "21"
+      ]
+    }
+  },
+  "312796": {
+    "id": 312796,
+    "aegisName": "Affection_Jewel_8",
+    "name": "Affection Jewel 8Lv",
+    "unidName": "Affection Jewel 8Lv",
+    "resName": "퍼플크리스탈조각",
+    "description": "MSP + 40%, reduces variable casting time by 24%.",
+    "slots": 0,
+    "itemTypeId": 11,
+    "itemSubTypeId": 0,
+    "itemLevel": null,
+    "attack": null,
+    "defense": null,
+    "weight": null,
+    "requiredLevel": null,
+    "location": null,
+    "compositionPos": 65535,
+    "script": {
+      "spPercent": [
+        "40"
+      ],
+      "vct": [
+        "24"
+      ]
+    }
+  },
+  "312797": {
+    "id": 312797,
+    "aegisName": "Affection_Jewel_9",
+    "name": "Affection Jewel 9Lv",
+    "unidName": "Affection Jewel 9Lv",
+    "resName": "퍼플크리스탈조각",
+    "description": "MSP + 45%, reduces variable casting time by 27%.",
+    "slots": 0,
+    "itemTypeId": 11,
+    "itemSubTypeId": 0,
+    "itemLevel": null,
+    "attack": null,
+    "defense": null,
+    "weight": null,
+    "requiredLevel": null,
+    "location": null,
+    "compositionPos": 65535,
+    "script": {
+      "spPercent": [
+        "45"
+      ],
+      "vct": [
+        "27"
+      ]
+    }
+  },
+  "312798": {
+    "id": 312798,
+    "aegisName": "Affection_Jewel_10",
+    "name": "Affection Jewel 10Lv",
+    "unidName": "Affection Jewel 10Lv",
+    "resName": "퍼플크리스탈조각",
+    "description": "MSP + 50%, reduces variable casting time by 30%.",
+    "slots": 0,
+    "itemTypeId": 11,
+    "itemSubTypeId": 0,
+    "itemLevel": null,
+    "attack": null,
+    "defense": null,
+    "weight": null,
+    "requiredLevel": null,
+    "location": null,
+    "compositionPos": 65535,
+    "script": {
+      "spPercent": [
+        "50"
+      ],
+      "vct": [
+        "30"
+      ]
+    }
   }
 }

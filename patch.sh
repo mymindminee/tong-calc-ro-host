@@ -22,7 +22,7 @@ grep -q "booster.js?v=$v" index.html
 # 3) faster load: preload the lazy calculator chunk + data JSON alongside main; drop Google ads
 calc=$(grep -l 'updateItemEvent.pipe(' chunk-*.js)
 [ "$(echo "$calc" | wc -l)" = 1 ] || { echo "calc chunk not unique: $calc"; exit 1; }
-sed -i -E 's#<link rel="modulepreload" href="chunk-[A-Z0-9]+\.js(\?ro=[a-f0-9]+)?" data-booster>##g; s#<link rel="preload" href="assets/demo/data/[a-z_]+\.json" as="fetch" crossorigin data-booster>##g' index.html
+sed -i -E 's#<link rel="modulepreload" href="chunk-[A-Z0-9]+\.js(\?ro=[a-f0-9]+)?" data-booster>##g; s#<link rel="preload" href="assets/demo/data/[a-z_]+\.json(\?ro=[a-f0-9]+)?" as="fetch" crossorigin data-booster>##g' index.html
 pre="<link rel=\"modulepreload\" href=\"$calc\" data-booster>"
 for j in item monster hp_sp_table rune; do pre="$pre<link rel=\"preload\" href=\"assets/demo/data/$j.json\" as=\"fetch\" crossorigin data-booster>"; done
 sed -i "s#</head>#$pre</head>#" index.html
