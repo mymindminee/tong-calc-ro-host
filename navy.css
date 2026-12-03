@@ -4,7 +4,9 @@ body,.layout-wrapper,.layout-main-container{background:#111f30!important;color:#
 .p-panel-content,.p-fieldset,.p-dialog-content,.p-tabview-panels{background:#192d42!important;border-color:#426079!important}
 .p-dropdown,.p-inputtext:not(.p-dropdown-label),.p-multiselect{background:#21394e!important;border-color:#426079!important;border-radius:4px!important;box-shadow:none!important}
 .p-dropdown-label,.p-inputtext:not(.p-dropdown-label),.p-dropdown-trigger,.p-dropdown-clear-icon{color:#e1edf5!important}
-.p-button:not(.p-button-danger):not(.p-button-warning):not(.p-button-success):not(.p-button-text):not(.p-button-outlined){background:#4889ae!important;color:#fff!important;border-color:#4889ae!important;border-radius:4px!important;box-shadow:none!important}
+.p-button:not([style*="background"]):not(.p-button-danger):not(.p-button-warning):not(.p-button-success):not(.p-button-text):not(.p-button-outlined){background:#4889ae!important;color:#fff!important;border-color:#4889ae!important;border-radius:4px!important;box-shadow:none!important}
+.p-button[style*="background"]{transition:none}
+@media (hover:hover){.p-button[style*="background"]:not(:disabled):hover{filter:brightness(1.15)}}
 .p-tabmenu .p-tabmenu-nav .p-tabmenuitem .p-menuitem-link{background:transparent!important;border-color:transparent!important;color:#e1edf5!important}
 .p-tabmenu .p-tabmenu-nav .p-highlight .p-menuitem-link{border-color:#4889ae!important}
 :focus-visible{outline:2px solid #a2d6fa!important;outline-offset:1px}
