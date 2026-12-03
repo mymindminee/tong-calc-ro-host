@@ -39,11 +39,19 @@ sed -i -E 's#<title>[^<]*</title>#<title>Ragnarok Calculator</title>#; s#<link r
 sed -i 's#</title>#</title><link rel="icon" href="favicon.ico?v=2" sizes="any"><link rel="icon" type="image/png" href="app-icon.png?v=2"><link rel="apple-touch-icon" href="app-icon.png?v=2">#' index.html
 grep -q '<title>Ragnarok Calculator</title>' index.html && grep -q 'app-icon.png' index.html
 
+# Navy refresh is copied after each upstream sync; the content hash invalidates cached CSS.
+cp ../navy.css .
+nv=$(md5sum navy.css | cut -c1-8)
+sed -i -E 's#<link rel="stylesheet" href="navy\.css\?v=[^"]*">##g' index.html
+sed -i "s#</head>#<link rel=\"stylesheet\" href=\"navy.css?v=$nv\"></head>#" index.html
+grep -q "navy.css?v=$nv" index.html
+
 # 5) /new/: the same engine and data with the new skin (theme switch, responsive). index.html stays as is.
 mkdir -p new && cp ../skin/* new/
 sv=$(cat ../skin/* | md5sum | cut -c1-8)
 sed -E -e 's#<base href="[^"]*">#<base href="../../tong-calc-ro-host/">#' \
   -e "s#(<link id=\"theme-css\"[^>]*>)#\\1<script src=\"new/skin.js?v=$sv\"></script>#" \
   -e "s#</head>#<link rel=\"stylesheet\" href=\"new/skin.css?v=$sv\"></head>#" index.html > new/index.html
+sed -i -E 's#<link rel="stylesheet" href="navy\.css\?v=[^"]*">##g' new/index.html
 grep -q "new/skin.js?v=$sv" new/index.html && grep -q "new/skin.css?v=$sv" new/index.html && grep -q 'base href="../../tong-calc-ro-host/"' new/index.html
 echo patched
