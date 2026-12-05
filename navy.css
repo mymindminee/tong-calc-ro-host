@@ -1,5 +1,5 @@
 /* Calm dark theme: low-saturation charcoal, bright only where the eye should land. Geometry unchanged. */
-:root{--rc-bg:#0f1318;--rc-panel:#161b22;--rc-field:#1c222b;--rc-field-empty:#141920;--rc-border:#2a323d;--rc-border-strong:#3a4553;--rc-text:#dfe5ec;--rc-muted:#8792a1;--rc-dim:#5d6876;--rc-accent:#6ea8fe;--rc-result:#ffd479}
+:root{--rc-bg:#0f1318;--rc-panel:#161b22;--rc-field:#27303c;--rc-field-empty:#1d242e;--rc-border:#384351;--rc-border-strong:#4f5d70;--rc-text:#dfe5ec;--rc-muted:#8792a1;--rc-dim:#738092;--rc-accent:#6ea8fe;--rc-result:#ffd479}
 body,.layout-wrapper,.layout-main-container{background:var(--rc-bg)!important;color:var(--rc-text)!important}
 .layout-topbar,.layout-menu,.p-panel-header,.p-fieldset-legend,.p-toolbar,.p-menubar,.p-tabmenu-nav{background:var(--rc-panel)!important;background-image:none!important;border-color:var(--rc-border)!important;box-shadow:none!important}
 .p-panel-content,.p-fieldset,.p-dialog-content,.p-tabview-panels,.p-accordion-content{background:var(--rc-panel)!important;border-color:var(--rc-border)!important}
