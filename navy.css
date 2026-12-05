@@ -1,12 +1,40 @@
-/* Visual refresh only: preserve calculator geometry and semantic item colors. */
-body,.layout-wrapper,.layout-main-container{background:#111f30!important;color:#e1edf5!important}
-.layout-topbar,.layout-menu,.p-panel-header,.p-fieldset-legend,.p-toolbar,.p-menubar,.p-tabmenu-nav{background:#192d42!important;background-image:none!important;border-color:#426079!important;box-shadow:none!important}
-.p-panel-content,.p-fieldset,.p-dialog-content,.p-tabview-panels{background:#192d42!important;border-color:#426079!important}
-.p-dropdown,.p-inputtext:not(.p-dropdown-label),.p-multiselect{background:#21394e!important;border-color:#426079!important;border-radius:4px!important;box-shadow:none!important}
-.p-dropdown-label,.p-inputtext:not(.p-dropdown-label),.p-dropdown-trigger,.p-dropdown-clear-icon{color:#e1edf5!important}
-.p-button:not([style*="background"]):not(.p-button-danger):not(.p-button-warning):not(.p-button-success):not(.p-button-text):not(.p-button-outlined){background:#4889ae!important;color:#fff!important;border-color:#4889ae!important;border-radius:4px!important;box-shadow:none!important}
+/* Calm dark theme: low-saturation charcoal, bright only where the eye should land. Geometry unchanged. */
+:root{--rc-bg:#0f1318;--rc-panel:#161b22;--rc-field:#1c222b;--rc-field-empty:#141920;--rc-border:#2a323d;--rc-border-strong:#3a4553;--rc-text:#dfe5ec;--rc-muted:#8792a1;--rc-dim:#5d6876;--rc-accent:#6ea8fe;--rc-result:#ffd479}
+body,.layout-wrapper,.layout-main-container{background:var(--rc-bg)!important;color:var(--rc-text)!important}
+.layout-topbar,.layout-menu,.p-panel-header,.p-fieldset-legend,.p-toolbar,.p-menubar,.p-tabmenu-nav{background:var(--rc-panel)!important;background-image:none!important;border-color:var(--rc-border)!important;box-shadow:none!important}
+.p-panel-content,.p-fieldset,.p-dialog-content,.p-tabview-panels,.p-accordion-content{background:var(--rc-panel)!important;border-color:var(--rc-border)!important}
+
+/* fields: filled = bright text on a lifted surface; empty = recessed and dim, so gaps read at a glance */
+.p-dropdown,.p-inputtext:not(.p-dropdown-label),.p-multiselect{background:var(--rc-field)!important;border-color:var(--rc-border-strong)!important;border-radius:4px!important;box-shadow:none!important}
+.p-dropdown-label,.p-inputtext:not(.p-dropdown-label),.p-dropdown-trigger,.p-dropdown-clear-icon{color:var(--rc-text)!important}
+.p-dropdown:has(.p-placeholder){background:var(--rc-field-empty)!important;border-color:var(--rc-border)!important}
+.p-dropdown-label.p-placeholder,.p-inputtext::placeholder{color:var(--rc-dim)!important}
+.p-dropdown:has(.p-placeholder) .p-dropdown-trigger{color:var(--rc-dim)!important}
+.p-disabled,.p-component:disabled{opacity:.45!important}
+
+/* top bar: quiet outlined pills instead of four loud filled colours */
+.layout-topbar .p-button.p-button-rounded{background:transparent!important;border:1px solid var(--rc-border-strong)!important;color:var(--rc-text)!important;box-shadow:none!important;font-weight:600}
+.layout-topbar .p-button-warning.p-button-rounded{color:#f2c46d!important}
+.layout-topbar .p-button-danger.p-button-rounded{color:#f19999!important}
+.layout-topbar .p-button-info.p-button-rounded{color:#8cc4f5!important}
+.layout-topbar .p-button-secondary{background:transparent!important;border:1px solid var(--rc-border-strong)!important;color:var(--rc-text)!important}
+
+/* accordion headers: neutral bars, the open one marked by an accent edge (no bright green fill) */
+.p-accordion .p-accordion-header .p-accordion-header-link{background:var(--rc-panel)!important;color:var(--rc-text)!important;border-color:var(--rc-border)!important;font-weight:600}
+.detached-launch-button{background:var(--rc-panel)!important;color:var(--rc-text)!important;border:1px solid var(--rc-border)!important}
+.p-accordion .p-accordion-header:not(.p-disabled).p-highlight .p-accordion-header-link,.p-accordion .p-accordion-header.p-highlight .p-accordion-header-link{background:var(--rc-panel)!important;box-shadow:inset 3px 0 0 var(--rc-accent)!important;color:#fff!important}
+
+/* results: the numbers you came for are big; labels and tables stay calm */
+.summary_damage{font-size:1.35rem!important;font-weight:700!important;color:var(--rc-result)!important}
+.summary_highlight{font-weight:700!important}
+app-ro-calculator{font-variant-numeric:tabular-nums}
+.p-datatable .p-datatable-thead>tr>th{background:var(--rc-field)!important;color:var(--rc-muted)!important;border-color:var(--rc-border)!important}
+.p-datatable .p-datatable-tbody>tr>td{background:var(--rc-panel)!important;border-color:var(--rc-border)!important}
+.p-datatable .p-datatable-tbody>tr:nth-child(even)>td{background:#191f27!important}
+
+.p-button:not([style*="background"]):not(.p-button-danger):not(.p-button-warning):not(.p-button-success):not(.p-button-text):not(.p-button-outlined):not(.layout-topbar *){background:#3d6fa8!important;color:#fff!important;border-color:#3d6fa8!important;border-radius:4px!important;box-shadow:none!important}
 .p-button[style*="background"]{transition:none}
 @media (hover:hover){.p-button[style*="background"]:not(:disabled):hover{filter:brightness(1.15)}}
-.p-tabmenu .p-tabmenu-nav .p-tabmenuitem .p-menuitem-link{background:transparent!important;border-color:transparent!important;color:#e1edf5!important}
-.p-tabmenu .p-tabmenu-nav .p-highlight .p-menuitem-link{border-color:#4889ae!important}
-:focus-visible{outline:2px solid #a2d6fa!important;outline-offset:1px}
+.p-tabmenu .p-tabmenu-nav .p-tabmenuitem .p-menuitem-link{background:transparent!important;border-color:transparent!important;color:var(--rc-muted)!important}
+.p-tabmenu .p-tabmenu-nav .p-highlight .p-menuitem-link{border-color:var(--rc-accent)!important;color:var(--rc-text)!important}
+:focus-visible{outline:2px solid var(--rc-accent)!important;outline-offset:1px}
