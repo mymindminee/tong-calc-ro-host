@@ -7,6 +7,8 @@ body,.layout-wrapper,.layout-main-container{background:var(--rc-bg)!important;co
 /* fields: filled = bright text on a lifted surface; empty = recessed and dim, so gaps read at a glance */
 .p-dropdown,.p-inputtext:not(.p-dropdown-label),.p-multiselect{background:var(--rc-field)!important;border-color:var(--rc-border-strong)!important;border-radius:4px!important;box-shadow:none!important}
 .p-dropdown-label,.p-inputtext:not(.p-dropdown-label),.p-dropdown-trigger,.p-dropdown-clear-icon{color:var(--rc-text)!important}
+/* the app paints every equipment label #121212, which hid the field surface underneath */
+app-ro-calculator .p-dropdown .p-dropdown-label{background:transparent!important}
 .p-dropdown:has(.p-placeholder){background:var(--rc-field-empty)!important;border-color:var(--rc-border)!important}
 .p-dropdown-label.p-placeholder,.p-inputtext::placeholder{color:var(--rc-dim)!important}
 .p-dropdown:has(.p-placeholder) .p-dropdown-trigger{color:var(--rc-dim)!important}
