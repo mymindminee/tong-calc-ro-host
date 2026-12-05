@@ -4,7 +4,7 @@ import re
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-FAMILIES = ('Acute_Jewel_', 'Tenacity_Jewel_', 'Master_A_Jewel_', 'Mettle_Jewel_', 'Magic_E_Jewel_', 'Adamatine_Jewel_', 'Affection_Jewel_')
+FAMILIES = ('Acute', 'Tenacity', 'MasterArcher', 'Mettle', 'MagicEessence', 'Adamatine')
 
 class OrrivaneTests(unittest.TestCase):
     def test_all_crowns_have_each_original_enchant_level(self):
@@ -22,13 +22,11 @@ class OrrivaneTests(unittest.TestCase):
         self.assertEqual(len(matches), 18)
         for value in matches:
             self.assertEqual(json.loads(value), expected)
-        self.assertEqual(names['Magic_E_Jewel_10']['script'], {'matkPercent':['50'], 'sMatk':['30']})
-        self.assertEqual(names['Acute_Jewel_10']['script'], {'criDmg':['155'], 'cri':['30'], 'cRate':['10']})
-        self.assertEqual(names['Affection_Jewel_10']['script'], {'spPercent':['50'], 'vct':['30']})
+        self.assertEqual(names['MagicEessence10']['script'], {'matkPercent':['44'], 'fct':['1']})
 
     def test_changelog_and_fourth_slot(self):
         source = ''.join(p.read_text(encoding='utf-8') for p in (ROOT / 'docs').glob('main.*.js'))
-        self.assertEqual(source.count('Orrivane Crown Jewel Enchant Lv.1-10'), 1)
+        self.assertEqual(source.count('Orrivane Crown Enchant Lv.1-10: back to the original'), 1)
         chunk = next(p.read_text(encoding='utf-8') for p in (ROOT / 'docs').glob('chunk-*.js') if 'name:"LMN_Orrivane_C_DK"' in p.read_text(encoding='utf-8'))
         self.assertEqual(len(re.findall(r'name:"LMN_Orrivane_C_[A-Z]+",enchants:\[null,null,\[[^\]]+\],en\]', chunk)), 18)
 
