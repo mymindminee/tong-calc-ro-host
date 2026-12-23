@@ -49,9 +49,16 @@ release = {
         'คงแผง Consumable และซิงก์ข้อมูลไอเทมกับมอนสเตอร์ทุก 6 ชั่วโมง',
     ],
 }
+monster_release = {
+    'v': 'Local update 23-12-2026.2',
+    'date': '23-12-2026',
+    'logs': ['ตั้ง Dmg.Taken แยกได้ทุกมอนสเตอร์ ทั้งชุดหลักและ Compare กด “ค่าเดิม” เพื่อคืนค่า หรือ “ตาม DEF Lv.” สำหรับ Betelgeuse'],
+}
+monster_entry = json.dumps(monster_release, ensure_ascii=False, separators=(',', ':')) + ','
+source = source.replace(monster_entry, '')
 release_entry = json.dumps(release, ensure_ascii=False, separators=(',', ':')) + ','
 source = source.replace(release_entry, '')
-source = source[:start] + release_entry + entry + source[start:]
+source = source[:start] + monster_entry + release_entry + entry + source[start:]
 path.write_text(source, encoding='utf-8', newline='')
 # Use one URL per module across entry, imports and preloads to avoid mixed cached builds.
 from hashlib import sha256

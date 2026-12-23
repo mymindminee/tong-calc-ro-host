@@ -510,53 +510,6 @@
     if (localStorage.getItem('allInOneOn') === '1') c.onConsumableChange();
   }
 
-  // Use the calculator's native final damage multiplier, scoped to Training Dummy only.
-  function mountDummyDamage() {
-    var c = window.__roCalc;
-    if (!c) return;
-    if (!c.__dummyDamageHook) {
-      c.__dummyDamageHook = true;
-      var apply = c.applyCustomMonsterStats.bind(c);
-      c.applyCustomMonsterStats = function () {
-        var result = apply();
-        var monster = c.monsterDataMap[c.selectedMonster];
-        if (monster && /DUMMY/i.test(monster.dbname || '')) {
-          var saved = Number(localStorage.getItem('dummyDamage:' + c.selectedMonster));
-          if ([100, 10, 1, 0.1].indexOf(saved) >= 0) monster.stats.dmgtaken = saved;
-        }
-        return result;
-      };
-      c.applyCustomMonsterStats();
-    }
-    if (document.getElementById('dummy-damage')) return;
-    var label = Array.from(document.querySelectorAll('.battle_summary div')).find(function (el) {
-      return Array.from(el.childNodes).some(function (n) { return n.nodeType === 3 && /Dmg\.Taken/.test(n.textContent); });
-    });
-    if (!label) return;
-    var select = document.createElement('select');
-    select.id = 'dummy-damage';
-    select.setAttribute('aria-label', 'Dummy damage taken');
-    select.title = 'Damage received by Training Dummy';
-    select.style.cssText = 'margin-left:4px;background:#1f2937;color:#81c784;border:1px solid #64748b;border-radius:3px;font-size:12px';
-    [['100/100',100],['1/10',10],['1/100',1],['1/1000',0.1]].forEach(function (pair) {
-      var option = document.createElement('option'); option.textContent = pair[0]; option.value = pair[1]; select.appendChild(option);
-    });
-    select.onchange = function () {
-      var value = Number(select.value);
-      if ([100,10,1,0.1].indexOf(value) < 0) return;
-      localStorage.setItem('dummyDamage:' + c.selectedMonster, String(value));
-      run(function (c) { c.onCustomMonsterStatsChange(); });
-    };
-    label.appendChild(select);
-    function sync() {
-      var monster = c.monsterDataMap[c.selectedMonster];
-      select.hidden = !monster || !/DUMMY/i.test(monster.dbname || '');
-      if (!select.hidden) select.value = String(monster.stats.dmgtaken > 0 ? monster.stats.dmgtaken : 100);
-    }
-    sync();
-    var timer = setInterval(function () { if (!select.isConnected) return clearInterval(timer); sync(); }, 500);
-  }
-
   // Keep same-class set switching intact, but never restore another class's shadow options.
   function hookShadowClassChange() {
     var c = window.__roCalc;
@@ -790,63 +743,102 @@
     d.appendChild(f);
   }
 
-  // Let the native DEF level calculate the base rate. Apply a manual rate last.
-  function mountBetelDamage() {
-    var c = window.__roCalc;
-    if (!c.__betelDamageHook) {
-      c.__betelDamageHook = true;
-      var custom = c.applyCustomMonsterStats.bind(c);
-      var stars = c.ondefStarsChange.bind(c);
-      var reset = c.onResetCustomMonsterStats.bind(c);
-      function override() {
-        if (!c.isBetelgeuse || c.betelRate == null) return;
-        c.monsterDataMap[c.selectedMonster].stats.dmgtaken = c.betelRate;
+  // One native final-damage multiplier per monster. Save original values before
+  // applying overrides, including the missing field used for full damage.
+  var damageRates = [null, 100, 10, 1, 0.1];
+
+  function installMonsterRates(c) {
+    var rates = new Map();
+    var original = new Map();
+    var custom = c.applyCustomMonsterStats.bind(c);
+    var stars = c.ondefStarsChange.bind(c);
+    var reset = c.onResetCustomMonsterStats.bind(c);
+
+    function applyRate() {
+      var id = Number(c.selectedMonster);
+      var monster = c.monsterDataMap[id];
+      if (!monster?.stats) return;
+      if (!original.has(id)) {
+        original.set(id, monster.stats.dmgtaken);
+        // Keep the saved choices from the previous Training Dummy selector.
+        if (/DUMMY/i.test(monster.dbname || '')) {
+          var saved = Number(localStorage.getItem('dummyDamage:' + id));
+          if (damageRates.includes(saved)) rates.set(id, saved);
+        }
       }
-      c.applyCustomMonsterStats = function () { custom(); override(); };
-      c.ondefStarsChange = function () { stars(); override(); };
-      c.onResetCustomMonsterStats = function () {
-        if (c.isBetelgeuse) { c.betelRate = null; stars(); }
-        reset();
-      };
+      if (rates.has(id)) monster.stats.dmgtaken = rates.get(id);
     }
+
+    function choose(rate) {
+      var id = Number(c.selectedMonster);
+      var monster = c.monsterDataMap[id];
+      if (!monster?.stats) return;
+      applyRate();
+      if (rate === null) {
+        rates.delete(id);
+        if (c.isBetelgeuse) stars();
+        else if (original.get(id) === undefined) delete monster.stats.dmgtaken;
+        else monster.stats.dmgtaken = original.get(id);
+      } else {
+        rates.set(id, rate);
+        applyRate();
+      }
+      if (/DUMMY/i.test(monster.dbname || '')) {
+        if (rate === null) localStorage.removeItem('dummyDamage:' + id);
+        else localStorage.setItem('dummyDamage:' + id, String(rate));
+      }
+      c.updateMonsterListEvent.next(1);
+    }
+
+    c.applyCustomMonsterStats = function () { custom(); applyRate(); };
+    c.ondefStarsChange = function () { stars(); applyRate(); };
+    c.onResetCustomMonsterStats = function () {
+      choose(null);
+      reset();
+      mountMonsterDamage();
+    };
+    applyRate();
+    return { choose: choose, current: function () { return rates.get(Number(c.selectedMonster)) ?? null; } };
+  }
+
+  function mountMonsterDamage() {
+    var c = window.__roCalc;
+    var control = c.__damageControl || (c.__damageControl = installMonsterRates(c));
     var section = document.querySelector('.monster-custom-section');
-    if (!section) return;
-    var row = document.getElementById('betel-damage');
-    if (!c.isBetelgeuse) {
-      if (row) row.remove();
-      return;
-    }
+    if (!section || !c.monsterDataMap[c.selectedMonster]?.stats) return;
+    var row = document.getElementById('monster-damage');
     if (!row) {
       row = document.createElement('div');
-      row.id = 'betel-damage';
+      row.id = 'monster-damage';
       row.setAttribute('role', 'group');
-      row.setAttribute('aria-label', 'Betelgeuse Damage Taken');
+      row.setAttribute('aria-label', 'Monster Damage Taken');
       row.style.cssText = 'width:100%;padding:5px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:4px';
       var title = document.createElement('strong');
       title.textContent = 'Dmg.Taken';
       title.style.cssText = 'grid-column:span 2;align-self:center;font-size:13px';
       row.appendChild(title);
-      [null, 100, 10, 1, 0.1].forEach(function (rate) {
+      damageRates.forEach(function (rate) {
         var button = document.createElement('button');
         button.type = 'button';
-        button.textContent = rate === null ? 'ตาม DEF Lv.' : rate + '%';
+        button.textContent = rate === null ? '' : rate + '%';
         button.style.cssText = 'border:1px solid #536884;border-radius:4px;padding:5px 0;cursor:pointer;font-size:12px';
         if (rate === null) button.style.gridColumn = 'span 2';
         button.onclick = function () {
-          if (!c.isBetelgeuse) return;
           run(function () {
-            c.betelRate = rate;
-            c.ondefStarsChange();
+            control.choose(rate);
             c.onCustomMonsterStatsChange();
           });
-          mountBetelDamage();
+          mountMonsterDamage();
         };
         row.appendChild(button);
       });
       section.before(row);
     }
+    var base = row.querySelector('button');
+    var label = c.isBetelgeuse ? 'ตาม DEF Lv.' : 'ค่าเดิม';
+    if (base.textContent !== label) base.textContent = label;
     row.querySelectorAll('button').forEach(function (button, index) {
-      var active = (c.betelRate ?? null) === [null, 100, 10, 1, 0.1][index];
+      var active = control.current() === damageRates[index];
       if (button.getAttribute('aria-pressed') === String(active)) return;
       button.setAttribute('aria-pressed', String(active));
       button.style.background = active ? '#81c784' : '#1f2937';
@@ -931,7 +923,7 @@
     });
   }
 
-  function mount() { var calc = window.__roCalc; if (!calc || !calc.items || !calc.model || !calc.selectedCharacter) return; mountSkillControls(); hookShadowClassChange(); mountBooster(); mountToggles(); mountDebuffs(); mountDebuffs(true); mountDummyDamage(); mountBetelDamage(); hookAllInOne(); hookCompare(); mountDupCheckbox(); mountCopyEquipment(); mountGroupHeadings(); mountChangelog(); mountCompareMP(); }
+  function mount() { var calc = window.__roCalc; if (!calc || !calc.items || !calc.model || !calc.selectedCharacter) return; mountSkillControls(); hookShadowClassChange(); mountBooster(); mountToggles(); mountDebuffs(); mountDebuffs(true); mountMonsterDamage(); hookAllInOne(); hookCompare(); mountDupCheckbox(); mountCopyEquipment(); mountGroupHeadings(); mountChangelog(); mountCompareMP(); }
   new MutationObserver(mount).observe(document.body, { childList: true, subtree: true });
   mount();
 })();
