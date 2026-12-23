@@ -790,7 +790,71 @@
     d.appendChild(f);
   }
 
-  function mount() { var calc = window.__roCalc; if (!calc || !calc.items || !calc.model || !calc.selectedCharacter) return; hookShadowClassChange(); mountBooster(); mountToggles(); mountDebuffs(); mountDebuffs(true); mountDummyDamage(); hookAllInOne(); hookCompare(); mountDupCheckbox(); mountCopyEquipment(); mountGroupHeadings(); mountChangelog(); mountCompareMP(); }
+  // Let the native DEF level calculate the base rate. Apply a manual rate last.
+  function mountBetelDamage() {
+    var c = window.__roCalc;
+    if (!c.__betelDamageHook) {
+      c.__betelDamageHook = true;
+      var custom = c.applyCustomMonsterStats.bind(c);
+      var stars = c.ondefStarsChange.bind(c);
+      var reset = c.onResetCustomMonsterStats.bind(c);
+      function override() {
+        if (!c.isBetelgeuse || c.betelRate == null) return;
+        c.monsterDataMap[c.selectedMonster].stats.dmgtaken = c.betelRate;
+      }
+      c.applyCustomMonsterStats = function () { custom(); override(); };
+      c.ondefStarsChange = function () { stars(); override(); };
+      c.onResetCustomMonsterStats = function () {
+        if (c.isBetelgeuse) { c.betelRate = null; stars(); }
+        reset();
+      };
+    }
+    var section = document.querySelector('.monster-custom-section');
+    if (!section) return;
+    var row = document.getElementById('betel-damage');
+    if (!c.isBetelgeuse) {
+      if (row) row.remove();
+      return;
+    }
+    if (!row) {
+      row = document.createElement('div');
+      row.id = 'betel-damage';
+      row.setAttribute('role', 'group');
+      row.setAttribute('aria-label', 'Betelgeuse Damage Taken');
+      row.style.cssText = 'width:100%;padding:5px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:4px';
+      var title = document.createElement('strong');
+      title.textContent = 'Dmg.Taken';
+      title.style.cssText = 'grid-column:span 2;align-self:center;font-size:13px';
+      row.appendChild(title);
+      [null, 100, 10, 1, 0.1].forEach(function (rate) {
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = rate === null ? 'ตาม DEF Lv.' : rate + '%';
+        button.style.cssText = 'border:1px solid #536884;border-radius:4px;padding:5px 0;cursor:pointer;font-size:12px';
+        if (rate === null) button.style.gridColumn = 'span 2';
+        button.onclick = function () {
+          if (!c.isBetelgeuse) return;
+          run(function () {
+            c.betelRate = rate;
+            c.ondefStarsChange();
+            c.onCustomMonsterStatsChange();
+          });
+          mountBetelDamage();
+        };
+        row.appendChild(button);
+      });
+      section.before(row);
+    }
+    row.querySelectorAll('button').forEach(function (button, index) {
+      var active = (c.betelRate ?? null) === [null, 100, 10, 1, 0.1][index];
+      if (button.getAttribute('aria-pressed') === String(active)) return;
+      button.setAttribute('aria-pressed', String(active));
+      button.style.background = active ? '#81c784' : '#1f2937';
+      button.style.color = active ? '#102235' : '#f0f6ff';
+    });
+  }
+
+  function mount() { var calc = window.__roCalc; if (!calc || !calc.items || !calc.model || !calc.selectedCharacter) return; hookShadowClassChange(); mountBooster(); mountToggles(); mountDebuffs(); mountDebuffs(true); mountDummyDamage(); mountBetelDamage(); hookAllInOne(); hookCompare(); mountDupCheckbox(); mountCopyEquipment(); mountGroupHeadings(); mountChangelog(); mountCompareMP(); }
   new MutationObserver(mount).observe(document.body, { childList: true, subtree: true });
   mount();
 })();
