@@ -218,10 +218,27 @@
     sec.insertAdjacentElement('afterend', box);
     var head = document.createElement('div');
     head.className = 'col-12';
-    head.style.cssText = 'display:flex;align-items:baseline;justify-content:space-between;padding:8px 0 0';
-    var title = document.createElement('span');
-    title.textContent = 'Consumable';
-    title.style.cssText = 'font-weight:600;font-size:15px';
+    head.style.cssText = 'display:flex;align-items:center;gap:12px;padding:5px 0 0';
+    var title = document.createElement('button');
+    title.type = 'button';
+    title.setAttribute('aria-controls', box.id);
+    title.style.cssText = 'display:flex;align-items:center;gap:7px;flex:1;background:none;border:0;color:inherit;font:inherit;font-weight:600;font-size:15px;cursor:pointer;padding:5px 0';
+    var arrow = document.createElement('i');
+    arrow.setAttribute('aria-hidden', 'true');
+    arrow.style.fontSize = '12px';
+    title.append(arrow, 'Consumable');
+    var key = 'ro:consumableCollapsed';
+    function setCollapsed(collapsed) {
+      title.setAttribute('aria-expanded', String(!collapsed));
+      arrow.className = collapsed ? 'pi pi-chevron-right' : 'pi pi-chevron-down';
+      box.style.display = collapsed ? 'none' : 'grid';
+      clear.hidden = collapsed;
+    }
+    title.onclick = function () {
+      var collapsed = title.getAttribute('aria-expanded') === 'true';
+      setCollapsed(collapsed);
+      localStorage.setItem(key, collapsed ? '1' : '0');
+    };
     var clear = document.createElement('button');
     clear.type = 'button';
     clear.textContent = 'Clear all';
@@ -236,11 +253,15 @@
       });
       render(box);
     };
+    setCollapsed(localStorage.getItem(key) === '1');
     head.append(title, clear);
     box.insertAdjacentElement('beforebegin', head);
     render(box);
     // keep buttons in sync when the user changes the same things elsewhere
-    setInterval(function () { render(box); }, 1000);
+    var timer = setInterval(function () {
+      if (!box.isConnected) return clearInterval(timer);
+      render(box);
+    }, 1000);
   }
 
   // --- debuffs: app's isDebuff skill buffs, mirrored at the top of Battle Summary ----
