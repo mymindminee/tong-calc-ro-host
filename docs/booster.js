@@ -60,6 +60,7 @@
   }
 
   function isSetActive(c, re, refine) {
+    if (!c.items || !c.model) return false;
     return SLOTS.every(function (k) {
       var it = c.items[c.model[k]];
       return it && re(k).test(it.name) && (refine == null || Number(c.model[k + 'Refine']) === refine);
