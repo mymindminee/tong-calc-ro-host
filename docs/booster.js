@@ -854,7 +854,84 @@
     });
   }
 
-  function mount() { var calc = window.__roCalc; if (!calc || !calc.items || !calc.model || !calc.selectedCharacter) return; hookShadowClassChange(); mountBooster(); mountToggles(); mountDebuffs(); mountDebuffs(true); mountDummyDamage(); mountBetelDamage(); hookAllInOne(); hookCompare(); mountDupCheckbox(); mountCopyEquipment(); mountGroupHeadings(); mountChangelog(); mountCompareMP(); }
+  function mountSkillControls() {
+    var c = window.__roCalc;
+    var primary = document.querySelector('.skill-selection [inputid="skill"]');
+    if (!primary) return;
+    var toggle = document.getElementById('multi-skill');
+    var keys = ['selectedAtkSkill2', 'selectedAtkSkill3', 'selectedAtkSkill4'];
+    if (!toggle) {
+      var label = document.createElement('label');
+      label.style.cssText = 'display:flex;align-items:center;gap:6px;font-size:13px;padding:5px 0;cursor:pointer';
+      toggle = document.createElement('input');
+      toggle.id = 'multi-skill';
+      toggle.type = 'checkbox';
+      toggle.style.cssText = 'accent-color:#81c784;margin:0';
+      label.append(toggle, 'ใช้มากกว่า 1 สกิล');
+      primary.closest('.skill-selection').before(label);
+      toggle.onchange = function () {
+        if (!toggle.checked) {
+          run(function (calc) {
+            keys.forEach(function (key) { calc.model[key] = null; });
+            calc.onAtkSkillChange();
+          });
+        }
+        mountSkillControls();
+      };
+    }
+    // Existing multi-skill presets must never calculate invisible secondary attacks.
+    if (keys.some(function (key) { return !!c.model[key]; })) toggle.checked = true;
+    document.querySelectorAll('.skill-selection :is([inputid="skill2"],[inputid="skill3"],[inputid="skill4"])').forEach(function (el) {
+      var row = el.closest('.skill-selection');
+      if (toggle.checked) row.style.removeProperty('display');
+      else row.style.setProperty('display', 'none', 'important');
+    });
+
+    var dropdown = document.querySelector('.skill-version-panel [inputid="skillVersion"]');
+    var index = c.skillVersionSkillIndex;
+    if (!dropdown || index < 0) return;
+    var choices = c.getLocalizedSkillChoices(c.activeSkills[index].dropdown);
+    if (!choices?.length) return;
+    var bar = document.getElementById('skill-version-buttons');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'skill-version-buttons';
+      bar.setAttribute('role', 'group');
+      bar.setAttribute('aria-label', 'Skill Version');
+      bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:5px';
+      dropdown.style.setProperty('display','none','important');
+      dropdown.after(bar);
+    }
+    var signature = JSON.stringify([index, choices.map(function (opt) { return [opt.label,opt.value]; })]);
+    if (bar.dataset.signature !== signature) {
+      bar.dataset.signature = signature;
+      bar.replaceChildren();
+      choices.forEach(function (opt) {
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = opt.label;
+        button.style.cssText = 'flex:1 0 auto;padding:7px 8px;cursor:pointer;border:1px solid #52647b;border-radius:4px;font-size:13px;font-weight:600';
+        button.onclick = function () {
+          run(function (calc) {
+            calc.model.activeSkills[calc.skillVersionSkillIndex] = opt.value;
+            calc.onSkillClassChange();
+          });
+          mountSkillControls();
+        };
+        bar.appendChild(button);
+      });
+    }
+    choices.forEach(function (opt, i) {
+      var active = (c.model.activeSkills[index] ?? choices[0].value) === opt.value;
+      var button = bar.children[i];
+      if (button.getAttribute('aria-pressed') === String(active)) return;
+      button.setAttribute('aria-pressed', String(active));
+      button.style.background = active ? '#ffbf39' : '#243042';
+      button.style.color = active ? '#152034' : '#edf4ff';
+    });
+  }
+
+  function mount() { var calc = window.__roCalc; if (!calc || !calc.items || !calc.model || !calc.selectedCharacter) return; mountSkillControls(); hookShadowClassChange(); mountBooster(); mountToggles(); mountDebuffs(); mountDebuffs(true); mountDummyDamage(); mountBetelDamage(); hookAllInOne(); hookCompare(); mountDupCheckbox(); mountCopyEquipment(); mountGroupHeadings(); mountChangelog(); mountCompareMP(); }
   new MutationObserver(mount).observe(document.body, { childList: true, subtree: true });
   mount();
 })();
