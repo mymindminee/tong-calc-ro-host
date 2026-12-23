@@ -117,3 +117,6 @@ html[data-skin] ::-webkit-scrollbar-track{background:transparent}
   html[data-skin] #copy-equipment-dialog{width:96vw!important}
   html[data-skin] :is(.p-inputtext,.p-dropdown-label,select){font-size:16px}
 }
+
+/* Hide only the multi-monster results below the battle summary. */
+app-ro-calculator .battle_summary > .damage_table { display: none !important; }

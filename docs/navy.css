@@ -40,3 +40,6 @@ app-ro-calculator{font-variant-numeric:tabular-nums}
 .p-tabmenu .p-tabmenu-nav .p-tabmenuitem .p-menuitem-link{background:transparent!important;border-color:transparent!important;color:var(--rc-muted)!important}
 .p-tabmenu .p-tabmenu-nav .p-highlight .p-menuitem-link{border-color:var(--rc-accent)!important;color:var(--rc-text)!important}
 :focus-visible{outline:2px solid var(--rc-accent)!important;outline-offset:1px}
+
+/* Hide only the multi-monster results below the battle summary. */
+app-ro-calculator .battle_summary > .damage_table { display: none !important; }
