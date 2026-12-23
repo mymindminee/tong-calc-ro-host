@@ -39,20 +39,31 @@ if source.count('this.updates=[') != 1:
     raise SystemExit('Changelog anchor not unique')
 anchor = 'this.updates=['
 start = source.index(anchor) + len(anchor)
-if not source.startswith('{v:"Renewal v30",', start):
-    # Leave a newer upstream release first so its unread notice still fires.
-    first_end = re.search(r'\]\},(?=\{v:)', source[start:])
-    if first_end is None:
-        raise SystemExit('Could not find the first upstream changelog entry')
-    start += first_end.end()
-source = source[:start] + entry + source[start:]
+release = {
+    'v': 'Local update 23-12-2026',
+    'date': '23-12-2026',
+    'logs': [
+        'เปลี่ยน Skill Version เป็นปุ่ม GGT, Lv275 Update และ KRO 2026 Patch',
+        'เริ่มต้นด้วย 1 สกิล เปิด “ใช้มากกว่า 1 สกิล” เพื่อเลือก Skill 2–4',
+        'Betelgeuse เลือก Dmg.Taken ได้ 100%, 10%, 1%, 0.1% หรือใช้ค่าตาม DEF Lv.',
+        'คงแผง Consumable และซิงก์ข้อมูลไอเทมกับมอนสเตอร์ทุก 6 ชั่วโมง',
+    ],
+}
+release_entry = json.dumps(release, ensure_ascii=False, separators=(',', ':')) + ','
+source = source.replace(release_entry, '')
+source = source[:start] + release_entry + entry + source[start:]
 path.write_text(source, encoding='utf-8', newline='')
 # Use one URL per module across entry, imports and preloads to avoid mixed cached builds.
 from hashlib import sha256
 
-version = sha256(pathlib.Path(__file__).read_bytes()).hexdigest()[:10]
+digest = sha256(pathlib.Path(__file__).read_bytes())
+for filename in ('item', 'monster', 'item_k', 'hp_sp_table', 'rune'):
+    digest.update((data_path.parent / (filename + '.json')).read_bytes())
+version = digest.hexdigest()[:10]
 module_url = re.compile(r'(?<=["\'])(?P<name>(?:\./)?(?:main\.|chunk-)[A-Z0-9]+\.js)(?:\?ro=[a-f0-9]+)?(?=["\'])')
-for asset in [root / 'index.html', *(p for p, _ in chunks), path]:
+for asset in [root / 'index.html', root / 'new/index.html', *(p for p, _ in chunks), path]:
+    if not asset.exists():
+        continue
     original = text = asset.read_text(encoding='utf-8')
     if 'setModelByJSONString(e){' in text:
         crowns = [item['id'] for name, item in by_name.items() if name and name.startswith('LMN_Orrivane_C_') and item['id'] in range(401265, 401283)]
@@ -66,7 +77,7 @@ for asset in [root / 'index.html', *(p for p, _ in chunks), path]:
         text = text.replace(',' + anchor, ';' + migration + anchor)
         if '/*orrivane-migrate*/' not in text:
             raise SystemExit('Could not insert Orrivane migration')
-    text = re.sub(r'(assets/demo/data/item\.json)(?:\?ro=[a-f0-9]+)?(?=")', rf'\1?ro={version}', text)
+    text = re.sub(r'(assets/demo/data/(?:item|monster|item_k|hp_sp_table|rune)\.json)(?:\?ro=[a-f0-9]+)?(?=")', rf'\1?ro={version}', text)
     updated = module_url.sub(lambda m: f'{m["name"]}?ro={version}', text)
     if updated != original:
         asset.write_text(updated, encoding='utf-8', newline='')

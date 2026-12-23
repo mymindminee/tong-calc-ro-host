@@ -26,10 +26,11 @@ jobs:
           path: upstream
           persist-credentials: false
       - run: python3 sync_data.py upstream
+      - run: python3 patch_orrivane.py
       - run: python3 -m unittest discover -s tests
       - id: save
         run: |
-          git add docs/assets/demo/data docs/assets/demo/images/items
+          git add docs/assets/demo/data docs/assets/demo/images/items docs/index.html docs/new/index.html docs/main.*.js docs/chunk-*.js
           if ! git diff --cached --quiet; then
             git config user.name github-actions
             git config user.email github-actions@github.com
