@@ -1,26 +1,55 @@
-name: Sync from upstream
+name: Sync calculator data
 on:
   schedule:
-    - cron: '0 */6 * * *'
+    - cron: '17 */6 * * *'
   workflow_dispatch:
-permissions:
-  contents: write
+  push:
+    branches: [main]
+    paths: ['sync_data.py', '.github/workflows/sync.yml', 'docs/**']
+concurrency:
+  group: calculator-data
+  cancel-in-progress: false
 jobs:
   sync:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      publish: ${{ steps.save.outputs.publish }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
-      - name: Mirror upstream main, keep our workflow
+          repository: attackjom/tong-calc-ro-host
+          ref: main
+          path: upstream
+          persist-credentials: false
+      - run: python3 sync_data.py upstream
+      - run: python3 -m unittest discover -s tests
+      - id: save
         run: |
-          git remote add upstream https://github.com/attackjom/tong-calc-ro-host.git
-          git fetch upstream main
-          git config user.name github-actions
-          git config user.email github-actions@github.com
-          git rm -rq docs
-          git checkout upstream/main -- .
-          bash patch.sh
-          git add -A
-          git commit -m "sync upstream $(git rev-parse --short upstream/main)" || echo nothing to commit
-          git push
+          git add docs/assets/demo/data docs/assets/demo/images/items
+          if ! git diff --cached --quiet; then
+            git config user.name github-actions
+            git config user.email github-actions@github.com
+            git commit -m "Sync calculator data from $(git -C upstream rev-parse --short HEAD)"
+            git push origin HEAD:main
+          elif [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            exit 0
+          fi
+          echo "publish=true" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.save.outputs.publish == 'true'
+        with:
+          path: docs
+  publish:
+    needs: sync
+    if: needs.sync.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment: github-pages
+    steps:
+      - uses: actions/deploy-pages@v4
