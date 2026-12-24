@@ -39,12 +39,8 @@ sed -i -E 's#<title>[^<]*</title>#<title>Ragnarok Calculator</title>#; s#<link r
 sed -i 's#</title>#</title><link rel="icon" href="favicon.ico?v=2" sizes="any"><link rel="icon" type="image/png" href="app-icon.png?v=2"><link rel="apple-touch-icon" href="app-icon.png?v=2">#' index.html
 grep -q '<title>Ragnarok Calculator</title>' index.html && grep -q 'app-icon.png' index.html
 
-# Navy refresh is copied after each upstream sync; the content hash invalidates cached CSS.
-cp ../navy.css .
-nv=$(md5sum navy.css | cut -c1-8)
-sed -i -E 's#<link rel="stylesheet" href="navy\.css\?v=[^"]*">##g' index.html
-sed -i "s#</head>#<link rel=\"stylesheet\" href=\"navy.css?v=$nv\"></head>#" index.html
-grep -q "navy.css?v=$nv" index.html
+# Strip previous root-only presentation links before regenerating /new/.
+sed -i -E 's#<link rel="stylesheet" href="navy\.css\?v=[^"]*">##g; s#<link [^>]* data-ro-ui>##g; s#<script [^>]* data-ro-ui></script>##g' index.html
 
 # Apply locally maintained enchant data and changelog after the upstream sync.
 python3 ../patch_orrivane.py
@@ -55,6 +51,17 @@ sv=$(cat ../skin/* | md5sum | cut -c1-8)
 sed -E -e 's#<base href="[^"]*">#<base href="../../tong-calc-ro-host/">#' \
   -e "s#(<link id=\"theme-css\"[^>]*>)#\\1<script src=\"new/skin.js?v=$sv\"></script>#" \
   -e "s#</head>#<link rel=\"stylesheet\" href=\"new/skin.css?v=$sv\"></head>#" index.html > new/index.html
-sed -i -E 's#<link rel="stylesheet" href="navy\.css\?v=[^"]*">##g' new/index.html
 grep -q "new/skin.js?v=$sv" new/index.html && grep -q "new/skin.css?v=$sv" new/index.html && grep -q 'base href="../../tong-calc-ro-host/"' new/index.html
+# The compact interface uses the original Vela theme and the existing calculator.
+# Keep these assets in docs/ui, separate from the scheduled data sync.
+ui_version=$(cat ui/*.css ui/classic.js ui/sarabun/*.woff2 | sha256sum | cut -c1-12)
+ui_head=""
+for weight in 400 600; do
+  ui_head+="<link rel=\"preload\" href=\"ui/sarabun/Sarabun-$weight.woff2\" as=\"font\" type=\"font/woff2\" crossorigin data-ro-ui>"
+done
+for file in classic.css modern.css; do
+  ui_head+="<link rel=\"stylesheet\" href=\"ui/$file?v=$ui_version\" data-ro-ui>"
+done
+sed -i "s#</head>#$ui_head</head>#; s#</body>#<script src=\"ui/classic.js?v=$ui_version\" data-ro-ui></script></body>#" index.html
+grep -q "ui/classic.js?v=$ui_version" index.html
 echo patched

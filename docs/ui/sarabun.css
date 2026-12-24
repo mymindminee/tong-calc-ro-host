@@ -1,0 +1,41 @@
+/* Sarabun by The Sarabun Project Authors, SIL OFL 1.1. See sarabun/OFL.txt */
+@font-face {
+ font-family:"Sarabun";
+ font-weight:400;
+ font-style:normal;
+ font-display:swap;
+ src:url("sarabun/Sarabun-400.woff2") format("woff2");
+ ascent-override:90%;
+ descent-override:22%;
+ line-gap-override:0%;
+}
+@font-face {
+ font-family:"Sarabun";
+ font-weight:500;
+ font-style:normal;
+ font-display:swap;
+ src:url("sarabun/Sarabun-500.woff2") format("woff2");
+ ascent-override:90%;
+ descent-override:22%;
+ line-gap-override:0%;
+}
+@font-face {
+ font-family:"Sarabun";
+ font-weight:600;
+ font-style:normal;
+ font-display:swap;
+ src:url("sarabun/Sarabun-600.woff2") format("woff2");
+ ascent-override:90%;
+ descent-override:22%;
+ line-gap-override:0%;
+}
+@font-face {
+ font-family:"Sarabun";
+ font-weight:700;
+ font-style:normal;
+ font-display:swap;
+ src:url("sarabun/Sarabun-700.woff2") format("woff2");
+ ascent-override:90%;
+ descent-override:22%;
+ line-gap-override:0%;
+}
