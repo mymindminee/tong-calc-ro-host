@@ -310690,5 +310690,116 @@
         "EQUIP[Furious White Sword]GRADE[weapon==B]===50"
       ]
     }
+  },
+  "421057": {
+    "id": 421057,
+    "aegisName": null,
+    "flavorText": null,
+    "name": "Costume Golden Days",
+    "unidName": null,
+    "resName": "C_Golden_Days",
+    "unidResName": null,
+    "slots": 0,
+    "itemTypeId": 9,
+    "itemSubTypeId": 521,
+    "itemLevel": null,
+    "attack": 0,
+    "defense": 0,
+    "weight": 0,
+    "requiredLevel": 1,
+    "location": null,
+    "compositionPos": null,
+    "canGrade": false,
+    "description": "A watch that captures the brightest moments.\nA fragment of winter that brings back warm memories when you take it out again years later.\n^ffffff_^000000\n^CC3D3D[Event-Exclusive Bonuses]^000000\nATK +7%, MATK +7%.\nIncreases attack speed (reduces delay after attacks by 10%).\nIncreases physical and magical damage against Normal and Boss monsters by 10%.\nEXP gained from defeating monsters +10%.\nItem drop rate +7%.\n^ff0000(These bonuses will be removed when the event ends.) ^000000\nType: ^777777Costume Equipment^000000 Defense: ^7777770^000000\nPosition: ^777777Lower Headgear^000000 Weight: ^7777770^000000\nRequired Level: ^7777771^000000\nEquippable By: ^777777All Classes^000000",
+    "script": {
+      "atkPercent": [
+        "7"
+      ],
+      "matkPercent": [
+        "7"
+      ],
+      "aspdPercent": [
+        "10"
+      ],
+      "p_class_normal": [
+        "10"
+      ],
+      "p_class_boss": [
+        "10"
+      ],
+      "m_class_normal": [
+        "10"
+      ],
+      "m_class_boss": [
+        "10"
+      ],
+      "exp": [
+        "10"
+      ],
+      "drop": [
+        "7"
+      ]
+    }
+  },
+  "3135277": {
+    "id": 3135277,
+    "aegisName": "Hunt_Ev_State_Event",
+    "flavorText": null,
+    "name": "Hunting Seal (Stats) - Event",
+    "unidName": null,
+    "resName": "Elite_Hunter_Token",
+    "unidResName": null,
+    "slots": 0,
+    "itemTypeId": 11,
+    "itemSubTypeId": 0,
+    "itemLevel": null,
+    "attack": null,
+    "defense": null,
+    "weight": null,
+    "requiredLevel": null,
+    "location": null,
+    "compositionPos": 65535,
+    "description": "All basic stats +5.\n^CC3D3D[Event-Exclusive Bonuses]^000000\nATK +50, MATK +50,\nCRI +10, HIT +50, FLEE +50, ASPD +2,\nIncreases melee and ranged physical damage by 15%.\nIncreases magic damage of all elements by 15%.\nEXP gained from monsters +15%.\nIncreases physical and magical damage against monsters of all races by 10% (excluding players).\n^ff0000(Event-exclusive bonuses will be removed when the event ends.)^000000",
+    "script": {
+      "allStatus": [
+        "5"
+      ],
+      "atk": [
+        "50"
+      ],
+      "matk": [
+        "50"
+      ],
+      "cri": [
+        "10"
+      ],
+      "hit": [
+        "50"
+      ],
+      "flee": [
+        "50"
+      ],
+      "aspd": [
+        "2"
+      ],
+      "melee": [
+        "15"
+      ],
+      "range": [
+        "15"
+      ],
+      "m_my_element_all": [
+        "15"
+      ],
+      "exp": [
+        "15"
+      ],
+      "p_race_all": [
+        "10"
+      ],
+      "m_race_all": [
+        "10"
+      ]
+    }
   }
 }
